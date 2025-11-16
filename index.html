@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PG Seats Matrix Explorer</title>
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 15px;
+            background: #f7f7f7;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .filters-container {
+            background: #fff;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .filters-container h3 {
+            margin-top: 0;
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .filter-row select, .filter-row button {
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 16px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            font-weight: bold;
+        }
+
+        .btn-add {
+            background: linear-gradient(145deg, #28a745, #1e7e34);
+            color: #fff;
+            width: 100%;
+        }
+
+        .btn-search {
+            background: linear-gradient(145deg, #007bff, #0056d6);
+            color: #fff;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-remove {
+            background: #ff4444;
+            color: #fff;
+            font-size: 14px;
+            padding: 8px 10px;
+            border-radius: 6px;
+        }
+
+        /* Horizontal scroll container */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+
+        table.dataTable thead th {
+            background: #eee;
+            font-size: 14px;
+        }
+
+        /* Mobile UI */
+        @media (max-width: 600px) {
+            h1 { font-size: 20px; }
+
+            .filter-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-row select, .filter-row button {
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>PG Seats Matrix Explorer</h1>
+<p>Search PG 2025 All India Quota seats quickly and easily.</p>
+
+<div class="filters-container">
+
+    <h3>Category Seat Availability</h3>
+    <label>Select Category :</label>
+    <select id="categorySeat">
+        <option value="">-- None --</option>
+        <option value="col_5">Open</option>
+        <option value="col_6">Open PwD</option>
+        <option value="col_7">General-EWS</option>
+        <option value="col_8">General-EWS PwD</option>
+        <option value="col_9">OBC</option>
+        <option value="col_10">OBC PwD</option>
+        <option value="col_11">SC</option>
+        <option value="col_12">SC PwD</option>
+        <option value="col_13">ST</option>
+        <option value="col_14">ST PwD</option>
+    </select>
+
+    <br><br>
+
+    <h3>Advanced Filters</h3>
+    <div id="filters"></div>
+
+    <button id="addFilterBtn" class="btn btn-add">+ Add Filter</button>
+    <button id="runQueryBtn" class="btn btn-search" onclick="runQuery()">🔍 Run Search</button>
+</div>
+
+<div id="resultsWrapper" class="table-container">
+    <table id="resultsTable" class="display nowrap" style="width:100%"></table>
+</div>
+
+<!-- JS Dependencies -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+
+<script src="sql-wasm.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
